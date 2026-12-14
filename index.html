@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسک‌یار | مدیریت کارهای هوشمند</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fff; --text: #111; --accent: #000; --muted: #666; }
+    [data-theme="dark"] { --bg: #0a0a0a; --text: #f5f5f5; --accent: #fff; --muted: #aaa; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Vazirmatn', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+    .hero { text-align: center; padding: 4rem 1rem; }
+    h1 { font-size: 3rem; margin-bottom: 1rem; }
+    .subtitle { font-size: 1.3rem; color: var(--muted); margin-bottom: 2rem; }
+    .cta { display: inline-block; padding: 1rem 2.5rem; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 500; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 4rem 0; }
+    .feature { padding: 2rem; border: 1px solid #eee; }
+    [data-theme="dark"] .feature { border-color: #333; }
+    .pricing { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin: 3rem 0; }
+    .plan { border: 1px solid var(--text); padding: 2rem; min-width: 250px; text-align: center; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .toggle { cursor: pointer; border: 1px solid var(--text); padding: 0.5rem 1rem; background: transparent; color: var(--text); }
+    footer { text-align: center; margin-top: 5rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <strong>تسک‌یار</strong>
+      <button class="toggle" onclick="toggleTheme()">تم / روشن</button>
+    </header>
+    <section class="hero">
+      <h1>کارهایتان را هوشمند مدیریت کنید</h1>
+      <p class="subtitle">تسک‌یار با هوش مصنوعی فارسی، اولویت‌بندی خودکار و گزارش‌های واقعی.</p>
+      <a href="#signup" class="cta">شروع رایگان</a>
+    </section>
+    <section class="features">
+      <div class="feature"><h3>اولویت هوشمند</h3><p>هوش مصنوعی کارها را بر اساس مهلت و اهمیت مرتب‌بندی می‌کند.</p></div>
+      <div class="feature"><h3>تیم فارسی</h3><p>تمام واجه و اعلانات به زبان فارسی و راست‌چین.</p></div>
+      <div class="feature"><h3>گزارش لحظه‌ای</h3><p>پیشرفت تیم را در یک نگاه ببینید.</p></div>
+    </section>
+    <section class="pricing" id="signup">
+      <div class="plan"><h3>رایگان</h3><p>تا ۵ کاربر</p><p>۰ تومان</p></div>
+      <div class="plan"><h3>پرو</h3><p>تیم نامحدود</p><p>۱۹۹،۰۰۰ تومان/ماه</p></div>
+    </section>
+    <footer>تسک‌یار | One-Page Studio</footer>
+  </div>
+  <script>
+    function toggleTheme() {
+      document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', document.body.dataset.theme);
+    }
+    if (localStorage.getItem('theme') === 'dark') document.body.dataset.theme = 'dark';
+  </script>
+</body>
+</html>
